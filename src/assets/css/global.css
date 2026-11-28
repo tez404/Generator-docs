@@ -1,0 +1,291 @@
+/* ============================================================
+   GENERATOR — DESIGN SYSTEM
+   Base global: tokens, tipografia, componentes reutilizáveis.
+   ============================================================ */
+
+/* ---------- Tokens ---------- */
+:root{
+  color-scheme:dark;
+  --bg:#111;
+  --bg-raised:#151515;
+  --surface:#151515;
+  --surface-2:#1e1e1e;
+  --surface-3:#282828;
+  --line:#292929;
+  --line-2:#4e4e4e;
+  --text:oklch(95% 0 0);
+  --muted:oklch(75% 0 0);
+  --muted-2:oklch(65% 0 0);
+  --accent:oklch(75% .12 310);
+  --accent-hi:oklch(82% .12 310);
+  --accent-ink:#151515;
+  --accent-soft:color-mix(in srgb,var(--accent) 12%,var(--surface));
+  --accent-line:color-mix(in srgb,var(--accent) 50%,var(--surface));
+  --ok:oklch(75% .12 170);
+  --danger:oklch(75% .13 0);
+
+  --font-mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --font-display:var(--font-mono);
+  --panel-gap:12px;
+
+  /* Dimensões */
+  --sidebar-w:264px;
+  --sidebar-rail:76px;
+  --appbar-h:52px;
+
+  /* Bordas e camadas */
+  --radius:0;
+  --z-sidebar:100;
+  --z-appbar:90;
+  --z-backdrop:110;
+
+  /* Movimento */
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --t-fast:140ms;
+  --t-med:240ms;
+}
+
+/* Tema claro */
+html.theme-light{
+  color-scheme:light;
+  --bg:#e9e9e9;
+  --bg-raised:#f5f5f5;
+  --surface:#f5f5f5;
+  --surface-2:#e9e9e9;
+  --surface-3:#dadada;
+  --line:#ccc;
+  --line-2:#959595;
+  --text:#242424;
+  --muted:#494949;
+  --muted-2:#5f5f5f;
+  --accent:#674187;
+  --accent-hi:#502970;
+  --accent-ink:#fff;
+  --ok:#17664d;
+  --danger:#9b3854;
+}
+
+/* ---------- Reset e base ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-mono);
+  font-size:14px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{user-select:none;cursor:pointer;background:none;border:0}
+#app{min-height:100vh}
+::selection{background:var(--accent);color:var(--accent-ink)}
+input,textarea,select,.result-panel h2,.result-panel pre,strong[id]{user-select:text}
+button *{cursor:inherit}
+
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select:focus-visible,input:focus-visible,textarea:focus-visible{outline:none}
+
+/* ---------- Rótulos técnicos (monoespaçados) ---------- */
+.mono-label{
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted-2);
+}
+.tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--font-mono);font-size:11px;font-weight:600;
+  color:var(--accent);
+  border:1px solid var(--accent-line);
+  background:var(--accent-soft);
+  padding:4px 8px;
+  white-space:nowrap;
+}
+.tag::before{content:"";width:5px;height:5px;background:currentColor;flex:0 0 auto}
+.tag.tag-plain::before{display:none}
+.tag.tag-ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+
+/* ---------- Botões (geometria quadrada, bordas finas) ---------- */
+.primary-action,.secondary-action,.small-action,.mini-action{
+  border-radius:var(--radius);
+  font-weight:600;
+  letter-spacing:.02em;
+  transition:background var(--t-fast) ease,border-color var(--t-fast) ease,color var(--t-fast) ease,transform var(--t-fast) var(--ease-out);
+}
+.primary-action{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:0 20px;
+  background:var(--accent);color:var(--accent-ink);
+  border:1px solid var(--accent);
+  font-size:13px;
+}
+.primary-action:hover{background:var(--accent-hi);border-color:var(--accent-hi);transform:translateY(-1px)}
+.primary-action:active{transform:translateY(0)}
+.primary-action:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.primary-action>span{font-family:var(--font-mono);font-size:12px}
+.secondary-action{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:0 20px;
+  background:transparent;color:var(--text);
+  border:1px solid var(--line-2);
+  font-size:13px;
+}
+.secondary-action:hover{border-color:var(--accent);color:var(--accent)}
+.secondary-action:disabled{opacity:.45;cursor:not-allowed}
+.small-action{
+  display:inline-flex;align-items:center;gap:8px;
+  height:38px;padding:0 14px;
+  background:transparent;color:var(--muted);
+  border:1px solid var(--line);
+  font-size:12px;
+  white-space:nowrap;
+}
+.small-action:hover{color:var(--text);border-color:var(--line-2);background:var(--surface)}
+.mini-action{
+  min-height:44px;padding:0 14px;
+  background:var(--surface-2);color:var(--text);
+  border:1px solid var(--line);
+  font-size:12px;
+  white-space:nowrap;
+}
+.mini-action:hover{border-color:var(--accent);color:var(--accent)}
+.mini-action:disabled{opacity:.5;cursor:wait}
+
+/* estado copiado (AppCopy adiciona .copied) */
+.copied{color:var(--ok)!important;border-color:var(--ok)!important}
+
+/* ---------- Campos ---------- */
+.field{display:grid;gap:8px;align-content:start}
+.field>label{
+  font-size:12px;font-weight:600;color:var(--muted);
+}
+
+select,.plain-input,.codec-input,.city-combobox input[type=text]{
+  width:100%;
+  min-height:44px;
+  padding:0 12px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--surface-2);
+  color:var(--text);
+  outline:none;
+  font-size:13px;
+  transition:border-color var(--t-fast) ease,background var(--t-fast) ease;
+  appearance:none;
+}
+select{
+  padding-right:34px;
+  background-image:linear-gradient(45deg,transparent 49%,var(--muted-2) 50%),linear-gradient(135deg,var(--muted-2) 50%,transparent 51%);
+  background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;
+  background-size:5px 5px;
+  background-repeat:no-repeat;
+  cursor:pointer;
+}
+select:hover{border-color:var(--line-2)}
+select:focus,.plain-input:focus,.codec-input:focus,.city-combobox input[type=text]:focus{
+  border-color:var(--accent);
+  background-color:var(--surface-3);
+}
+select:disabled,.plain-input:disabled{opacity:.5;cursor:not-allowed}
+select option,optgroup{background:var(--surface);color:var(--text)}
+
+/* checkbox quadrado */
+.checkbox-field label{
+  display:flex;align-items:center;gap:10px;cursor:pointer;
+  font-size:13px;color:var(--muted);
+}
+.checkbox-field input{
+  appearance:none;width:16px;height:16px;flex:0 0 16px;
+  border:1px solid var(--line-2);border-radius:var(--radius);
+  background:var(--surface-2);cursor:pointer;
+  display:grid;place-items:center;
+  transition:background var(--t-fast) ease,border-color var(--t-fast) ease;
+}
+.checkbox-field input::after{
+  content:"";width:8px;height:8px;background:var(--accent-ink);
+  transform:scale(0);transition:transform var(--t-fast) var(--ease-out);
+}
+.checkbox-field input:checked{background:var(--accent);border-color:var(--accent)}
+.checkbox-field input:checked::after{transform:scale(1)}
+.checkbox-field input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* abas de opção segmentadas */
+.option-tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  border:1px solid var(--line);background:var(--surface);
+  padding:3px;
+}
+.option-tab{
+  min-height:38px;padding:0 12px;
+  background:transparent;color:var(--muted-2);
+  font-size:12px;font-weight:600;
+  border-radius:var(--radius);
+  transition:background var(--t-fast) ease,color var(--t-fast) ease;
+}
+.option-tab:hover{color:var(--text)}
+.option-tab.active{background:var(--surface-3);color:var(--accent)}
+
+/* ---------- Áreas de cópia / saída de código ---------- */
+.codec-input{min-height:190px;padding:12px;resize:vertical;line-height:1.6}
+.codec-output{
+  margin:0;min-height:170px;white-space:pre-wrap;word-break:break-word;
+  font-family:var(--font-mono);font-size:12.5px;line-height:1.75;
+  color:var(--text);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px;
+  user-select:text;cursor:text;
+}
+
+/* alternativas do decodificador */
+.decode-alternatives{display:grid;gap:7px;max-height:190px;overflow:auto;margin-top:14px}
+.decode-alt{
+  display:grid;gap:4px;text-align:left;
+  padding:10px 12px;
+  border:1px solid var(--line);background:transparent;color:var(--text);
+  transition:border-color var(--t-fast) ease,background var(--t-fast) ease;
+}
+.decode-alt:hover{border-color:var(--accent);background:var(--surface)}
+.decode-alt strong{font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.decode-alt span{font-size:11px;color:var(--muted);word-break:break-word}
+
+/* combobox de cidade (legado, mantido para compatibilidade) */
+.city-combobox{position:relative}
+.city-combobox.disabled{opacity:.55}
+.city-selected{color:var(--muted-2);font-size:10px}
+.city-suggestions{
+  position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:30;
+  display:grid;gap:3px;max-height:260px;overflow:auto;padding:6px;
+  border:1px solid var(--line-2);background:var(--surface);
+  opacity:0;pointer-events:none;transform:translateY(-5px);
+  transition:opacity var(--t-fast) ease,transform var(--t-fast) var(--ease-out);
+}
+.city-suggestions.open{opacity:1;pointer-events:auto;transform:none}
+.city-option{
+  padding:9px 10px;background:transparent;color:var(--muted);text-align:left;font-size:12px;
+  transition:background var(--t-fast) ease,color var(--t-fast) ease;
+}
+.city-option:hover{background:var(--surface-2);color:var(--text)}
+.city-option.empty{color:var(--muted-2);cursor:default}
+
+/* controle em linha (select + ação) */
+.inline-control{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+
+/* campos ocultos por estado (usado pelo fluxo de chassi) */
+.field.is-hidden{display:none!important}
+
+/* scrollbar discreta */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--surface-3);border:2px solid var(--bg)}
+::-webkit-scrollbar-track{background:transparent}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
